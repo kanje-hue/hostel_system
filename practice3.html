@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Trading Journey</title>
+    
+    <!-- ===== INTERNAL CSS STARTS HERE ===== -->
+    <style>
+        /* ============================================
+           1. GLOBAL RESET & BODY STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ============================================
+           2. MAIN CONTAINER
+           ============================================ */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease-in;
+            position: relative;
+            /* For positioning */
+        }
+
+        /* ============================================
+           3. FADE-IN ANIMATION
+           ============================================ */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           4. NAVIGATION STYLES - THE MAIN MENU
+           ============================================ */
+        
+        /* Navigation container */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            /* Allows wrapping on small screens */
+            position: sticky;
+            top: 0;
+            /* Sticks to top when scrolling */
+            z-index: 100;
+            /* Stays above other content */
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Logo/Brand name */
+        .nav-brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-brand span {
+            color: #fbbf24;
+            /* Gold color for emphasis */
+        }
+
+        /* Navigation links container - HIDDEN by default on mobile */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            /* Removes bullet points */
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Individual navigation items */
+        .nav-links li {
+            display: inline;
+        }
+
+        /* Navigation links styling */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            /* Semi-transparent background */
+        }
+
+        /* Hover effect for nav links */
+        .nav-links a:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Active/current page indicator */
+        .nav-links a.active {
+            background: white;
+            color: #667eea;
+        }
+
+        /* ============================================
+           5. HAMBURGER MENU TOGGLE (Mobile)
+           Hidden on desktop, visible on mobile
+           ============================================ */
+        .nav-toggle {
+            display: none;
+            /* Hidden by default */
+            flex-direction: column;
+            cursor: pointer;
+            /* Changes cursor to pointer */
+            gap: 6px;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            border: none;
+            /* Remove default button border */
+        }
+
+        /* The three lines of the hamburger */
+        .nav-toggle span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           6. ANIMATION FOR HAMBURGER TO X
+           When menu is open, the hamburger becomes an X
+           ============================================ */
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+            /* Middle line disappears */
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ============================================
+           7. SECTION STYLES
+           ============================================ */
+        section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        /* ============================================
+           8. HEADER STYLES
+           ============================================ */
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           9. HEADING STYLES
+           ============================================ */
+        h2 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: inline-block;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        /* ============================================
+           10. PARAGRAPH STYLES
+           ============================================ */
+        p {
+            font-size: 18px;
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        section:first-of-type p {
+            font-style: italic;
+            font-size: 19px;
+            color: #2d3748;
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e53e3e;
+        }
+
+        /* ============================================
+           11. LIST STYLES
+           ============================================ */
+        ol,
+        ul {
+            padding-left: 30px;
+            margin: 15px 0;
+        }
+
+        ol li,
+        ul li {
+            font-size: 17px;
+            color: #4a5568;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        ol li:last-child,
+        ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* ============================================
+           12. LINK STYLES
+           ============================================ */
+        a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* ============================================
+           13. IMAGE STYLES
+           ============================================ */
+        img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 15px auto;
+            border: 3px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ============================================
+           14. FOOTER STYLES
+           ============================================ */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px solid #e2e8f0;
+            color: #718096;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           15. HOME BUTTON (Back to Top)
+           A floating button to go back to the top
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            /* Stays in place while scrolling */
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            /* Hidden by default */
+            visibility: hidden;
+            /* Hidden by default */
+            transform: translateY(20px);
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* ============================================
+           16. RESPONSIVE DESIGN - MOBILE
+           ============================================ */
+        @media (max-width: 768px) {
+            /* Show hamburger toggle on mobile */
+            .nav-toggle {
+                display: flex;
+                /* Shows on mobile */
+            }
+
+            /* Hide nav links by default on mobile */
+            .nav-links {
+                display: none;
+                /* Hidden */
+                width: 100%;
+                /* Full width */
+                flex-direction: column;
+                /* Stack vertically */
+                padding-top: 20px;
+                gap: 10px;
+            }
+
+            /* Show nav links when active (toggled) */
+            .nav-links.active {
+                display: flex;
+                /* Shows when toggled */
+            }
+
+            /* Make nav links full width on mobile */
+            .nav-links a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 12px;
+            }
+
+            /* Adjust container padding */
+            .container {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            a:not(.back-to-top) {
+                display: block;
+                text-align: center;
+                width: 100%;
+            }
+
+            /* Adjust back to top button for mobile */
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+
+        /* ============================================
+           17. SCROLLBAR STYLING
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f7fafc;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         MAIN WRAPPER CONTAINER
+         ============================================ -->
+    <div class="container">
+
+        <!-- ============================================
+             NAVIGATION MENU WITH TOGGLE
+             ============================================ -->
+        <nav>
+            <!-- Brand/Logo -->
+            <div class="nav-brand">
+                <span></span> Forex<span>Journey</span>
+            </div>
+
+            <!-- Hamburger Toggle Button (visible on mobile) -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active"> Home</a></li>
+                <li><a href="#story"> My Story</a></li>
+                <li><a href="#people"> People</a></li>
+                <li><a href="#reasons"> Reasons</a></li>
+                <li><a href="#resources"> Resources</a></li>
+            </ul>
+        </nav>
+
+        <!-- ============================================
+             HOME SECTION (with anchor for navigation)
+             ============================================ -->
+        <section id="home">
+            <header>
+                <h1> Forex Trading</h1>
+            </header>
+            <p>
+                Welcome to my trading journey. This is a space where I share my
+                experiences, struggles, and lessons learned from the world of Forex trading.
+            </p>
+        </section>
+
+        <!-- ===== STORY SECTION ===== -->
+        <section id="story">
+            <h2> My Story</h2>
+            <p>
+                I don't know why I do this feeling, time and emotion costly job.
+                It ruins my whole life taking away my money, my savings, and my whole balance.
+                But I can't just ignore it, I keep on following it. I don't know why.
+                Please pray for me. 
+            </p>
+        </section>
+
+        <!-- ===== PEOPLE SECTION ===== -->
+        <section id="people">
+            <h2> People Who Contribute to My Problem</h2>
+            <ol>
+                <li>Herlber Lyatuu</li>
+                <li>Girmad Madili</li>
+                <li>Imac</li>
+            </ol>
+        </section>
+
+        <!-- ===== REASONS SECTION ===== -->
+        <section id="reasons">
+            <h2> Reasons for My Falling</h2>
+            <ul>
+                <li>Grinding for financial freedom</li>
+                <li>Unrealistic expectations</li>
+                <li>Dreaming of a better future</li>
+            </ul>
+        </section>
+
+        <!-- ===== RESOURCES SECTION ===== -->
+        <section id="resources">
+            <h3> The Website That Keeps Me Falling</h3>
+            <a href="https://www.tradingview.com/" target="_blank">
+                TradingView
+            </a>
+
+            <h3 style="margin-top: 30px;"> The Images of the Involved</h3>
+            <!-- IMPORTANT: Update this path to your actual image location -->
+            <img src="tradingview.png" alt="TradingView screenshot showing charts">
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            © @donboscokiitec2026 | All Rights Reserved
+        </footer>
+
+    </div>
+    <!-- END OF CONTAINER -->
+
+    <!-- ============================================
+         BACK TO HOME / TOP BUTTON
+         ============================================ -->
+    <a href="#" class="back-to-top" id="backToTop" title="Back to top">
+        ↑
+    </a>
+
+    <!-- ============================================
+         JAVASCRIPT FOR NAVIGATION TOGGLE
+         ============================================ -->
+    <script>
+        // ============================================
+        // 1. HAMBURGER MENU TOGGLE
+        // When you click the hamburger, it shows/hides the menu
+        // ============================================
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', function() {
+            // Toggle the 'active' class on the nav links
+            navLinks.classList.toggle('active');
+            // Toggle the 'active' class on the toggle button (for X animation)
+            this.classList.toggle('active');
+        });
+
+        // ============================================
+        // 2. CLOSE MENU WHEN A LINK IS CLICKED
+        // This makes the menu close automatically after selecting a link
+        // ============================================
+        const navLinkItems = document.querySelectorAll('.nav-links a');
+        
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', function() {
+                // Remove 'active' class from nav links (hides menu)
+                navLinks.classList.remove('active');
+                // Remove 'active' class from toggle button (resets hamburger)
+                navToggle.classList.remove('active');
+                
+                // Remove 'active' class from all links
+                navLinkItems.forEach(l => l.classList.remove('active'));
+                // Add 'active' class to the clicked link
+                this.classList.add('active');
+            });
+        });
+
+        // ============================================
+        // 3. BACK TO TOP BUTTON
+        // Shows the button when you scroll down, hides when at top
+        // ============================================
+        const backToTopButton = document.getElementById('backToTop');
+
+        // Listen for scroll events
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                // If scrolled more than 300px, show the button
+                backToTopButton.classList.add('show');
+            } else {
+                // If at the top, hide the button
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        // ============================================
+        // 4. SMOOTH SCROLLING FOR ALL ANCHOR LINKS
+        // Makes navigation smooth instead of jumping
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default jump
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return; // Skip if it's just "#"
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Console message to confirm JavaScript is working
+        console.log('✅ Navigation toggle and back-to-top button are working!');
+    </script>
+
+</body>
+</html>
