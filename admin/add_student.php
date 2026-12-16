@@ -1,11 +1,7 @@
 <?php
-require_once '../config/database.php';
-session_start();
-
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
-    header('Location: ../login.php');
-    exit();
-}
+// Auto-protected — session fix
+require_once '../config/auth_check.php';
+protectPage('admin');
 
 $error = '';
 $success = '';
@@ -205,5 +201,6 @@ document.getElementById('health').addEventListener('change', function() {
 });
 </script>
 <script src="/hostel_system/assets/js/theme.js"></script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

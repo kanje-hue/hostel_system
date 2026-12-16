@@ -1,6 +1,23 @@
 <?php
-require_once '../config/database.php';
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+// ============================================
+// AJAX — leave request details (HTML fragment)
+// Matron only. No redirect.
+// ============================================
+
+require_once __DIR__ . '/../config/database.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_name('HOSTELMS_MATRON_SESS');
+    ini_set('session.cookie_httponly', 1);
+    ini_set('session.use_only_cookies', 1);
+    session_start();
+}
+
+if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'matron') {
+    http_response_code(403);
+    exit('<p>Unauthorized</p>');
+}
+
 
 $stmt = $pdo->prepare("
     SELECT l.*, s.full_name, s.reg_number, s.phone, s.guardian_name, s.guardian_phone,

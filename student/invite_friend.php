@@ -1,11 +1,7 @@
 <?php
-require_once '../config/database.php';
-session_start();
-
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'student') {
-    header('Location: ../login.php');
-    exit();
-}
+// Auto-protected — session fix
+require_once '../config/auth_check.php';
+protectPage('student');
 
 $stmt = $pdo->prepare("
     SELECT s.*, r.room_number, r.floor, 
@@ -73,7 +69,7 @@ $pending_invites = $invites->fetchAll();
 </head>
 <body>
 <div class="dashboard-shell">
-    <aside class="sidebar"><?php /* sidebar */ ?></aside>
+    <?php require_once '_sidebar.php'; ?>
     <div class="main-content">
         <header class="topbar"><?php /* topbar */ ?></header>
         <main class="page-content">
@@ -118,5 +114,6 @@ function copyLink() {
 }
 </script>
 <script src="/hostel_system/assets/js/theme.js"></script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

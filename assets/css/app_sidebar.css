@@ -1,0 +1,108 @@
+/* ============================================================
+   UNIVERSAL SIDEBAR — final styles
+   ============================================================ */
+.sidebar,
+.sidebar.sidebar,
+aside.sidebar,
+.dashboard-shell > .sidebar {
+    background: linear-gradient(180deg, #2D0A6B 0%, #1B0B4A 100%) !important;
+    color: #ffffff !important;
+}
+
+.sidebar .nav-item,
+.sidebar .nav-parent {
+    display:flex; align-items:center; gap:12px;
+    padding:11px 14px; margin:2px 8px; border-radius:10px;
+    font-size:14px; font-weight:500; cursor:pointer; user-select:none;
+    border-left:3px solid transparent; text-decoration:none; position:relative;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.sidebar .nav-item,
+.sidebar .nav-parent,
+.sidebar .nav-item span,
+.sidebar .nav-parent span {
+    color:#ffffff !important;
+    opacity:1 !important;
+    -webkit-text-fill-color:#ffffff;
+}
+.sidebar .nav-item .nav-icon,
+.sidebar .nav-parent .nav-icon {
+    color:rgba(255,255,255,0.85) !important;
+    font-size:15px; width:18px; text-align:center;
+}
+
+.sidebar .nav-item:hover,
+.sidebar .nav-parent:hover {
+    background: rgba(255,255,255,0.14) !important;
+    color:#fff !important;
+    border-left-color:#B57BEE !important;
+    transform: translateX(2px);
+    box-shadow: 0 4px 14px rgba(123,63,228,0.18), inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.sidebar .nav-item:hover .nav-icon,
+.sidebar .nav-parent:hover .nav-icon { color:#B57BEE !important; }
+
+.sidebar .nav-item.active,
+.sidebar .nav-parent.open {
+    background: linear-gradient(90deg, rgba(181,123,238,0.28), rgba(123,63,228,0.10)) !important;
+    color:#fff !important; font-weight:600 !important;
+    border-left-color:#B57BEE !important;
+    box-shadow: 0 6px 18px rgba(123,63,228,0.22), inset 0 0 0 1px rgba(181,123,238,0.35);
+}
+.sidebar .nav-item.active .nav-icon,
+.sidebar .nav-parent.open .nav-icon { color:#B57BEE !important; }
+
+.sidebar .nav-item.active::before,
+.sidebar .nav-parent.open::before {
+    content:''; position:absolute; inset:6px; border-radius:8px;
+    background: radial-gradient(circle at 20% 50%, rgba(181,123,238,0.18), transparent 60%);
+    pointer-events:none; z-index:0;
+}
+.sidebar .nav-item > *,
+.sidebar .nav-parent > * { position:relative; z-index:1; }
+
+.sidebar .nav-parent .nav-chevron {
+    margin-left:auto; color:rgba(255,255,255,0.7) !important;
+    font-size:11px; transition: transform .25s ease, color .18s ease;
+}
+.sidebar .nav-parent:hover .nav-chevron { color:#fff !important; }
+.sidebar .nav-parent.open .nav-chevron { transform: rotate(90deg); color:#B57BEE !important; }
+
+.sidebar .nav-children {
+    max-height:0; overflow:hidden;
+    transition: max-height .35s cubic-bezier(.4,0,.2,1);
+    margin-left:20px; border-left:1px solid rgba(255,255,255,0.08);
+}
+.sidebar .nav-children.open { max-height:1400px; }
+
+.sidebar .nav-children .nav-child {
+    padding:9px 12px 9px 18px !important;
+    font-size:13.5px !important; margin:0 !important;
+    border-left:2px solid transparent !important; color:#fff !important;
+}
+.sidebar .nav-children .nav-child .nav-icon { color:rgba(255,255,255,0.85) !important; font-size:12px !important; width:18px; }
+.sidebar .nav-children .nav-child:hover { background:rgba(255,255,255,0.10) !important; border-left-color:#B57BEE !important; transform:translateX(2px); }
+.sidebar .nav-children .nav-child:hover .nav-icon { color:#B57BEE !important; }
+.sidebar .nav-children .nav-child.active {
+    background: linear-gradient(90deg, rgba(181,123,238,0.22), rgba(123,63,228,0.06)) !important;
+    border-left-color:#B57BEE !important; font-weight:600 !important;
+    box-shadow: inset 0 0 0 1px rgba(181,123,238,0.30);
+}
+
+.sidebar .nav-child-parent { font-weight:500 !important; padding-left:26px !important; margin:2px 0 !important; }
+.sidebar .nav-child-parent:hover { background: rgba(255,255,255,0.10) !important; }
+.sidebar .nav-child-parent.open {
+    background: linear-gradient(90deg, rgba(181,123,238,0.20), rgba(123,63,228,0.06)) !important;
+    color:#fff !important;
+}
+.sidebar .nav-children-nested { margin-left:38px; border-left:1px dashed rgba(255,255,255,0.15); }
+.sidebar .nav-children-nested .nav-child { padding-left:14px !important; font-size:13px !important; }
+
+.sidebar .sidebar-logo,
+.sidebar .sidebar-spacer { background:transparent !important; }
+.sidebar .sidebar-logo .logo-text { color:#fff !important; }
+.sidebar .sidebar-label {
+    color: rgba(255,255,255,0.55) !important;
+    font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase;
+    font-weight:600; padding:18px 20px 8px;
+}

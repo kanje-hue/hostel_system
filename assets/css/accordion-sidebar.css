@@ -1,0 +1,228 @@
+/* ============================================================
+   ACCORDION SIDEBAR
+   Dark premium theme with cyan accent + nested navigation
+   ============================================================ */
+
+:root {
+    --as-bg:            #181825;
+    --as-bg-hover:      #1f1f2e;
+    --as-bg-active:     #23233a;
+    --as-text:          #b0b3c4;
+    --as-text-active:   #ffffff;
+    --as-text-muted:    #6b6e80;
+    --as-accent:        #6ee7ff;         /* cyan */
+    --as-accent-2:      #8b5cf6;         /* purple fallback */
+    --as-divider:       #26263a;
+    --as-badge-bg:      #3b2f6b;
+    --as-badge-txt:     #a5b4fc;
+    --as-width:         260px;
+    --as-transition:    260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Layout shell ────────────────────────────────────────── */
+.as-layout { display: flex; min-height: 100vh; margin: 0; padding: 0; background: #f0eef5; }
+
+/* ── Sidebar itself ──────────────────────────────────────── */
+.as-sidebar {
+    width: var(--as-width);
+    flex-shrink: 0;
+    background: var(--as-bg);
+    color: var(--as-text);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid rgba(255,255,255,0.04);
+}
+.as-sidebar::-webkit-scrollbar { width: 6px; }
+.as-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+/* ── Logo / header ───────────────────────────────────────── */
+.as-brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--as-divider);
+    margin-bottom: 8px;
+}
+.as-brand-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--as-accent), var(--as-accent-2));
+    color: #0a0a14; font-weight: 800; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(110,231,255,0.25);
+}
+.as-brand-text { font-weight: 700; font-size: 15px; color: #fff; letter-spacing: 0.2px; }
+.as-brand-sub  { display: block; font-size: 11px; color: var(--as-text-muted); font-weight: 500; }
+
+/* ── Section label ───────────────────────────────────────── */
+.as-section-label {
+    padding: 18px 20px 8px;
+    font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--as-text-muted); font-weight: 600;
+}
+
+/* ── Nav structure ───────────────────────────────────────── */
+.as-nav { list-style: none; margin: 0; padding: 0 8px; }
+.as-nav-item { margin: 2px 0; }
+
+/* ── Parent row (either toggle or direct link) ───────────── */
+.as-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px 11px 16px;
+    border-radius: 10px;
+    color: var(--as-text);
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background var(--as-transition), color var(--as-transition);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+}
+.as-row:hover {
+    background: var(--as-bg-hover);
+    color: var(--as-text-active);
+}
+
+.as-row .as-icon {
+    width: 18px; text-align: center;
+    font-size: 15px;
+    color: var(--as-text-muted);
+    transition: color var(--as-transition);
+    flex-shrink: 0;
+}
+.as-row:hover .as-icon { color: var(--as-accent); }
+
+.as-row .as-label { flex: 1; font-weight: 500; }
+
+.as-row .as-chevron {
+    font-size: 11px;
+    color: var(--as-text-muted);
+    transition: transform var(--as-transition), color var(--as-transition);
+}
+.as-row:hover .as-chevron { color: var(--as-text); }
+
+/* Active state — when this row is the current page */
+.as-row.as-active {
+    background: var(--as-bg-active);
+    color: var(--as-text-active);
+    border-left-color: var(--as-accent);
+    box-shadow: inset 0 0 0 1px rgba(110,231,255,0.08);
+}
+.as-row.as-active .as-icon { color: var(--as-accent); }
+.as-row.as-active .as-label { font-weight: 600; }
+
+/* Open state — the parent that has its children expanded */
+.as-row.as-open {
+    background: var(--as-bg-hover);
+    color: var(--as-text-active);
+}
+.as-row.as-open .as-chevron { transform: rotate(90deg); color: var(--as-accent); }
+
+/* ── Children container (accordion body) ─────────────────── */
+.as-children {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 340ms cubic-bezier(0.4, 0, 0.2, 1);
+    padding-left: 0;
+    margin-left: 26px;
+    border-left: 1px solid var(--as-divider);
+}
+.as-nav-item.as-expanded > .as-children {
+    max-height: 600px;   /* generous ceiling — browser caps gracefully */
+}
+
+.as-children .as-row {
+    padding: 9px 12px 9px 18px;
+    font-size: 13.5px;
+    color: var(--as-text-muted);
+}
+.as-children .as-row:hover {
+    background: var(--as-bg-hover);
+    color: var(--as-text-active);
+}
+.as-children .as-row.as-active {
+    color: var(--as-text-active);
+    background: rgba(110,231,255,0.08);
+    border-left-color: var(--as-accent);
+}
+.as-children .as-row .as-icon { font-size: 12px; }
+
+/* ── Section divider ─────────────────────────────────────── */
+.as-sep {
+    margin: 12px 18px;
+    height: 1px;
+    background: var(--as-divider);
+}
+
+/* ── Footer / user block ─────────────────────────────────── */
+.as-footer {
+    margin-top: auto;
+    padding: 14px 16px 20px;
+    border-top: 1px solid var(--as-divider);
+}
+.as-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+}
+.as-user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--as-accent), var(--as-accent-2));
+    color: #0a0a14; font-weight: 800; font-size: 13px;
+    flex-shrink: 0;
+}
+.as-user-info { flex: 1; overflow: hidden; }
+.as-user-name  { color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-user-role  { color: var(--as-text-muted); font-size: 11px; text-transform: capitalize; }
+.as-logout {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 10px;
+    color: var(--as-text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background var(--as-transition), color var(--as-transition);
+}
+.as-logout:hover { background: rgba(239,68,68,0.12); color: #fca5a5; }
+.as-logout .as-icon { color: var(--as-text-muted); }
+.as-logout:hover .as-icon { color: #fca5a5; }
+
+/* ── Main content area ───────────────────────────────────── */
+.as-main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 34px;
+    overflow-x: auto;
+    background: #f0eef5;
+}
+
+/* ── Back link (top of content) ─────────────────────────── */
+.as-back {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #fff;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+.as-back:hover { color: #7c3aed; box-shadow: 0 4px 12px rgba(124,58,237,0.15); }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+    .as-layout { flex-direction: column; }
+    .as-sidebar { width: 100%; height: auto; position: relative; }
+    .as-main { padding: 20px; }
+}

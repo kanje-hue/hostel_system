@@ -1,13 +1,27 @@
 <?php
-require_once '../config/database.php';
-session_start();
+// ============================================
+// AJAX — leave request details (HTML fragment)
+// Patron OR Matron. No redirect.
+// ============================================
 
-if(!isset($_SESSION['user_id']) || ($_SESSION['role'] != 'patron' && $_SESSION['role'] != 'matron')) {
-    echo "<p>Access denied.</p>";
-    exit();
+require_once __DIR__ . '/../config/database.php';
+
+$role_tried = null;
+foreach (['patron', 'matron'] as $r) {
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    session_name('HOSTELMS_' . strtoupper($r) . '_SESS');
+    @session_start();
+    if (!empty($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === $r) {
+        $role_tried = $r;
+        break;
+    }
 }
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+if (!$role_tried) {
+    http_response_code(403);
+    exit('<p>Access denied.</p>');
+}
+
 
 $stmt = $pdo->prepare("
     SELECT l.*, s.full_name, s.reg_number, s.phone, s.guardian_name, s.guardian_phone,

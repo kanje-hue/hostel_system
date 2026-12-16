@@ -1,0 +1,126 @@
+/* ============================================================
+   ACCORDION SIDEBAR — OVERRIDE v2
+   Matches the HostelMS (growsync.css) palette exactly.
+   Loaded AFTER growsync + accordion-sidebar to win specificity.
+   ============================================================ */
+
+.as-sidebar {
+    background: #2D0A6B !important;                    /* purple-dark, matches hostel */
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    width: 260px !important;
+}
+
+/* Brand */
+.as-sidebar .as-brand { border-bottom-color: rgba(255,255,255,0.08) !important; }
+.as-sidebar .as-brand-icon {
+    background: linear-gradient(135deg, #7B3FE4, #B57BEE) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 18px rgba(123,63,228,0.5) !important;
+}
+.as-sidebar .as-brand-text { color: #fff !important; font-weight: 700 !important; font-size: 15px !important; }
+.as-sidebar .as-brand-sub  { color: rgba(255,255,255,0.55) !important; font-size: 11px !important; }
+
+/* Section label */
+.as-sidebar .as-section-label {
+    color: rgba(255,255,255,0.4) !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+}
+
+/* Nav row base */
+.as-sidebar .as-nav .as-row {
+    color: rgba(255,255,255,0.72) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    gap: 12px !important;
+    border-left: 3px solid transparent !important;
+    transition: background 0.2s, color 0.2s !important;
+}
+
+.as-sidebar .as-nav .as-row:hover {
+    background: rgba(255,255,255,0.08) !important;
+    color: #fff !important;
+}
+
+.as-sidebar .as-nav .as-row .as-icon {
+    color: rgba(255,255,255,0.55) !important;
+    font-size: 15px !important;
+    width: 18px !important;
+}
+.as-sidebar .as-nav .as-row:hover .as-icon { color: #B57BEE !important; }
+
+.as-sidebar .as-nav .as-row .as-label {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+.as-sidebar .as-nav .as-row .as-chevron {
+    color: rgba(255,255,255,0.5) !important;
+    font-size: 11px !important;
+}
+
+/* Active state */
+.as-sidebar .as-nav .as-row.as-active {
+    background: rgba(255,255,255,0.12) !important;
+    color: #fff !important;
+    border-left-color: #B57BEE !important;
+    font-weight: 600 !important;
+}
+.as-sidebar .as-nav .as-row.as-active .as-icon { color: #B57BEE !important; }
+.as-sidebar .as-nav .as-row.as-active .as-label { font-weight: 600 !important; }
+
+/* Open (parent expanded) */
+.as-sidebar .as-nav .as-row.as-open {
+    background: rgba(255,255,255,0.08) !important;
+    color: #fff !important;
+}
+.as-sidebar .as-nav .as-row.as-open .as-chevron { transform: rotate(90deg) !important; color: #B57BEE !important; }
+
+/* Children list */
+.as-sidebar .as-children {
+    border-left: 1px solid rgba(255,255,255,0.1) !important;
+    margin-left: 26px !important;
+}
+.as-sidebar .as-children .as-row {
+    font-size: 13.5px !important;
+    padding: 9px 12px 9px 18px !important;
+    color: rgba(255,255,255,0.6) !important;
+}
+.as-sidebar .as-children .as-row:hover { background: rgba(255,255,255,0.06) !important; color: #fff !important; }
+.as-sidebar .as-children .as-row.as-active {
+    background: rgba(181,123,238,0.15) !important;
+    color: #fff !important;
+    border-left-color: #B57BEE !important;
+}
+.as-sidebar .as-children .as-row .as-icon { font-size: 12px !important; }
+.as-sidebar .as-children .as-row .as-label { font-size: 13.5px !important; }
+
+/* Footer user block */
+.as-sidebar .as-footer { border-top-color: rgba(255,255,255,0.08) !important; }
+.as-sidebar .as-user { background: rgba(255,255,255,0.04) !important; border-radius: 10px !important; }
+.as-sidebar .as-user-avatar {
+    background: linear-gradient(135deg, #7B3FE4, #B57BEE) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+}
+.as-sidebar .as-user-name { color: #fff !important; font-size: 13px !important; font-weight: 600 !important; }
+.as-sidebar .as-user-role { color: rgba(255,255,255,0.6) !important; font-size: 11px !important; text-transform: capitalize !important; }
+.as-sidebar .as-logout {
+    color: rgba(255,255,255,0.72) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    border-radius: 10px !important;
+}
+.as-sidebar .as-logout:hover { background: rgba(233,69,96,0.15) !important; color: #fca5a5 !important; }
+.as-sidebar .as-logout .as-icon { color: rgba(255,255,255,0.55) !important; }
+.as-sidebar .as-logout:hover .as-icon { color: #fca5a5 !important; }
+
+/* Lists reset */
+.as-sidebar ul { list-style: none !important; margin: 0 !important; padding: 0 8px !important; }
+.as-sidebar li { margin: 2px 0 !important; }

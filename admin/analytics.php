@@ -1,11 +1,7 @@
 <?php
-require_once '../config/database.php';
-session_start();
-
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
-    header('Location: ../login.php');
-    exit();
-}
+// Auto-protected — session fix
+require_once '../config/auth_check.php';
+protectPage('admin');
 
 // Get all statistics
 $total_students = $pdo->query("SELECT COUNT(*) FROM students")->fetchColumn();
@@ -162,10 +158,12 @@ $recent_payments = $pdo->query("
             .stats-row { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="/hostel_system/assets/css/app_sidebar.css">
 </head>
 <body>
 <div class="dashboard-shell">
-    <aside class="sidebar"><?php /* sidebar */ ?></aside>
+    <?php $current_page = 'analytics'; ?>
+    <?php include __DIR__ . '/../includes/app_sidebar.php'; ?>
     <div class="main-content">
         <header class="topbar"><?php /* topbar */ ?></header>
         <main class="page-content">
@@ -387,5 +385,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     });
 });
 </script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

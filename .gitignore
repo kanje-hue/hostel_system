@@ -1,0 +1,32 @@
+# Secrets
+.env
+*.env
+
+# Backups and temp files
+*.bak
+*.backup
+*.tmp
+*.pre_*.bak
+*.DELETED
+
+# Logs and uploads
+logs/
+uploads/
+backups/
+student/_backup/
+student/_backup_*/
+
+# Debug / test scripts
+test-*.php
+test.php
+test_code.php
+test_sidebar.php
+test_staff_login.php
+check_*.php
+debug_*.php
+sess_probe.php
+patch_sessions*.php
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,10 +1,21 @@
 <?php
-require_once '../config/database.php';
-session_start();
+// ============================================
+// AJAX POST — add health note
+// Matron only. Returns JSON. No redirect.
+// ============================================
 
+require_once __DIR__ . '/../config/database.php';
 header('Content-Type: application/json');
 
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'matron') {
+if (session_status() === PHP_SESSION_NONE) {
+    session_name('HOSTELMS_MATRON_SESS');
+    ini_set('session.cookie_httponly', 1);
+    ini_set('session.use_only_cookies', 1);
+    session_start();
+}
+
+if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'matron') {
+    http_response_code(403);
     echo json_encode(['success' => false, 'error' => 'Unauthorized']);
     exit();
 }

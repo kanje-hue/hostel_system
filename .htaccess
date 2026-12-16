@@ -1,0 +1,21 @@
+# ============================================
+# SECURITY CONFIGURATION
+# ============================================
+
+# Block .env file
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Block direct access to log files
+<FilesMatch "\.log$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow the sms-log.php viewer
+<Files "sms-log.php">
+    Order allow,deny
+    Allow from all
+</Files>

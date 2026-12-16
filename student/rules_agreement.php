@@ -130,7 +130,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
             <?php if($already_agreed): ?>
                 <div class="alert alert-success">
                     <i class="fa-solid fa-check-circle"></i> You have already agreed to the hostel rules. 
-                    <a href="reapply.php">Proceed to application →</a>
+                    
                 </div>
             <?php endif; ?>
 
@@ -204,7 +204,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <?php else: ?>
                         <div class="alert alert-success" style="margin-top: 20px;">
                             <i class="fa-solid fa-check-circle"></i> You have already agreed to the rules on <?php echo date('F j, Y', strtotime($student['agreement_date'])); ?>.
-                            <a href="reapply.php">Proceed to application →</a>
+                            
                         </div>
                     <?php endif; ?>
                 </div>
@@ -240,5 +240,6 @@ function checkMatch() {
 fullName.addEventListener('keyup', checkMatch);
 signature.addEventListener('keyup', checkMatch);
 </script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

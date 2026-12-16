@@ -1,11 +1,7 @@
 <?php
-require_once '../config/database.php';
-session_start();
-
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
-    header('Location: ../login.php');
-    exit();
-}
+// Auto-protected — session fix
+require_once '../config/auth_check.php';
+protectPage('admin');
 
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
@@ -67,10 +63,12 @@ $students = $stmt->fetchAll();
         .search-section input { flex: 1; padding: 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-page); color: var(--text-primary); }
         .search-section button { padding: 12px 25px; background: var(--grad-dark); color: white; border: none; border-radius: 12px; cursor: pointer; }
     </style>
+    <link rel="stylesheet" href="/hostel_system/assets/css/app_sidebar.css">
 </head>
 <body>
 <div class="dashboard-shell">
-    <aside class="sidebar"><?php /* include sidebar */ ?></aside>
+    <?php $current_page = 'view_students'; ?>
+    <?php include __DIR__ . '/../includes/app_sidebar.php'; ?>
     <div class="main-content">
         <header class="topbar"><?php /* include topbar */ ?></header>
         <main class="page-content">
@@ -157,5 +155,6 @@ $students = $stmt->fetchAll();
     </div>
 </div>
 <script src="/hostel_system/assets/js/theme.js"></script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

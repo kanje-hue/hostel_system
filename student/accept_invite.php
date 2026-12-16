@@ -111,5 +111,6 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && $invite) {
         <?php endif; ?>
     </div>
 </div>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>

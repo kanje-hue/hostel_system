@@ -1,11 +1,7 @@
 <?php
-require_once '../config/database.php';
-session_start();
-
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
-    header('Location: ../login.php');
-    exit();
-}
+// Auto-protected — session fix
+require_once '../config/auth_check.php';
+protectPage('admin');
 
 // Handle bulk actions
 if(isset($_POST['bulk_action'])) {
@@ -88,22 +84,12 @@ foreach($floors as $floor) {
         .room-select-checkbox { margin-right: 10px; transform: scale(1.2); cursor: pointer; }
         .room-card { position: relative; }
     </style>
+    <link rel="stylesheet" href="/hostel_system/assets/css/app_sidebar.css">
 </head>
 <body>
 <div class="dashboard-shell">
-    <aside class="sidebar">
-        <div class="sidebar-logo"><div class="logo-icon">H</div><div class="logo-text">HostelMS<sup>™</sup></div></div>
-        <div class="sidebar-label">MENU</div>
-        <nav class="sidebar-nav">
-            <a href="dashboard.php" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-table-cells-large"></i></span><span>Dashboard</span></a>
-            <a href="manage_rooms.php" class="nav-item active"><span class="nav-icon"><i class="fa-solid fa-building"></i></span><span>Manage Rooms</span></a>
-            <a href="manage_students.php" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-users"></i></span><span>Manage Students</span></a>
-            <a href="analytics.php" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span>Analytics</span></a>
-        </nav>
-        <div class="sidebar-label">GENERAL</div>
-        <nav class="sidebar-nav"><a href="../logout.php" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span>Logout</span></a></nav>
-        <div class="sidebar-spacer"></div>
-    </aside>
+    <?php $current_page = 'manage_rooms'; ?>
+    <?php include __DIR__ . '/../includes/app_sidebar.php'; ?>
 
     <div class="main-content">
         <header class="topbar"><?php /* topbar */ ?></header>
@@ -192,5 +178,6 @@ document.getElementById('selectAll').addEventListener('change', function() {
 });
 </script>
 <script src="/hostel_system/assets/js/theme.js"></script>
+<script src="/hostel_system/assets/js/no-bfcache.js"></script>
 </body>
 </html>
