@@ -1,48 +1,74 @@
 <?php
 // ============================================================
-// ATTENDANCE MODULE BOOTSTRAP — v2
-// Fixes: session mishandling in AJAX context
+// ATTENDANCE MODULE BOOTSTRAP — v3
+// Robust role detection:
+//   1. Check session cookies (most recently active first)
+//   2. If only one staff cookie has a valid session, use it
+//   3. Only fall back to admin as a last resort
 // ============================================================
 
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/session_config.php';
 
-// ─── 1. Which session name applies? ───
-// Inspect the requested script AND the cookies so we pick ONE session.
 $__att_script = $_SERVER['SCRIPT_NAME'] ?? '';
+$__att_role   = null;
 
-// If the request came from an AJAX/fetch (Accept: application/json or XHR), 
-// look at which HOSTELMS_*_SESS cookie is present.
-$__att_role = null;
-
-// Path-based hints
+// ─── 1. Path-based hints ───
 if (strpos($__att_script, '/admin/')    !== false) $__att_role = 'admin';
 elseif (strpos($__att_script, '/matron/')  !== false) $__att_role = 'matron';
 elseif (strpos($__att_script, '/patron/')  !== false) $__att_role = 'patron';
 elseif (strpos($__att_script, '/student/') !== false) $__att_role = 'student';
-elseif (strpos($__att_script, '/attendance/') !== false) {
-    // Attendance pages: pick whichever session cookie is present
-    foreach (['admin','matron','patron','student'] as $r) {
-        if (!empty($_COOKIE['HOSTELMS_' . strtoupper($r) . '_SESS'])) {
-            $__att_role = $r;
-            break;
-        }
+
+// ─── 2. Detect the role from the session cookies ───
+// Each probe opens ONE role's session using that role's own cookie id, reads it and
+// closes it. (The old loop reused the previous session id after session_name() changed,
+// so a stale cookie could make a valid login look empty.)
+if (!function_exists('att_session_id')) {
+    function att_session_id($role) {
+        $v = $_COOKIE['HOSTELMS_' . strtoupper($role) . '_SESS'] ?? '';
+        return preg_match('/^[A-Za-z0-9,-]{16,128}$/', $v) ? $v : '';
     }
-    // If no cookie yet, default to admin (the login redirect will sort it)
+}
+if (!function_exists('att_probe_session')) {
+    function att_probe_session($role) {
+        $sid = att_session_id($role);
+        if ($sid === '') return [];
+        if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+        session_name('HOSTELMS_' . strtoupper($role) . '_SESS');
+        session_id($sid);
+        @session_start(['read_and_close' => true]);
+        $d = (isset($_SESSION) && is_array($_SESSION)) ? $_SESSION : [];
+        $_SESSION = [];
+        return $d;
+    }
+}
+
+if ($__att_role === null && (
+        strpos($__att_script, '/attendance/') !== false ||
+        strpos($__att_script, '/api/') !== false)) {
+
+    $__order = ['matron', 'patron', 'admin', 'student'];
+    $__last  = $_COOKIE['HOSTELMS_LAST_ROLE'] ?? '';
+    if (in_array($__last, $__order, true)) array_unshift($__order, $__last);
+
+    foreach ($__order as $__r) {
+        $__d = att_probe_session($__r);
+        if (!empty($__d['user_id']) && ($__d['role'] ?? '') === $__r) { $__att_role = $__r; break; }
+    }
     if ($__att_role === null) $__att_role = 'admin';
 }
-
 if ($__att_role === null) $__att_role = 'admin';
 
-// ─── 2. Start exactly ONE session ───
-if (session_status() === PHP_SESSION_NONE) {
-    session_name('HOSTELMS_' . strtoupper($__att_role) . '_SESS');
-    session_start();
+// ─── 3. Start the chosen session with that role's own cookie id ───
+if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+session_name('HOSTELMS_' . strtoupper($__att_role) . '_SESS');
+session_id(att_session_id($__att_role));
+session_start();
+if (!empty($_SESSION['user_id'])) {
+    @setcookie('HOSTELMS_LAST_ROLE', $__att_role, ['path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
 }
 
-// ─── 3. Auth check ───
-// BUT: if this looks like an AJAX call and the session is empty, return JSON 401
-// (not an HTML redirect — that breaks fetch parsing).
+// ─── 4. Auth check ───
 $__is_ajax = (
     isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest'
 ) || (
@@ -59,14 +85,14 @@ if (empty($_SESSION['user_id']) || empty($_SESSION['role'])) {
         exit();
     }
     if (in_array($__att_role, ['admin','matron','patron'], true)) {
-        header('Location: /hostel_system/staff-login.php?timeout=1');
+        header('Location: /hostel_system/staff-login.php?timeout=1&role=' . urlencode($__att_role));
     } else {
         header('Location: /hostel_system/login.php?timeout=1');
     }
     exit();
 }
 
-// ─── 4. Helpers ───
+// ─── 5. Helpers ───
 if (!function_exists('att')) {
     function att($name) { return 'att_' . $name; }
 }
@@ -111,7 +137,7 @@ if (!function_exists('attCurrentRole')) {
     function attCurrentRole(): string { return $_SESSION['role'] ?? 'guest'; }
 }
 
-// ─── 5. Load the DB shim ───
+// ─── 6. Load DB bridge ───
 if (!function_exists('getConnection')) {
     function getConnection() {
         global $conn;

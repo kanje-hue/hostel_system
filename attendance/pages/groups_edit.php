@@ -3,9 +3,20 @@ require_once __DIR__ . '/../../config/attendance_boot.php';
 
 // Role check: only admin / matron / patron
 $__role_now = $_SESSION['role'] ?? '';
+// Accept any staff role (admin, matron, patron)
 if (!in_array($__role_now, ['admin','matron','patron'], true)) {
-    header('Location: /hostel_system/login.php');
-    exit();
+    // Fallback: check if we have a valid staff session from another role
+    $__valid_staff = false;
+    foreach (['matron','patron','admin'] as $__r) {
+        if (!empty($_SESSION['user_id']) && in_array($_SESSION['role'] ?? '', ['admin','matron','patron'], true)) {
+            $__valid_staff = true;
+            break;
+        }
+    }
+    if (!$__valid_staff) {
+        header('Location: /hostel_system/staff-login.php?timeout=1');
+        exit();
+    }
 }
 
 $message = '';

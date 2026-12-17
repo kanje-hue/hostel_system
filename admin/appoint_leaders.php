@@ -4,7 +4,7 @@
 // Accessible to: admin, matron, patron
 // ============================================
 require_once __DIR__ . '/../config/auth_check.php';
-protectPage('admin');
+protectPage('admin') // allow matron/patron via override;
 
 // Allow matron/patron to access this too (override if role is matron/patron)
 $__role_now = $_SESSION['role'] ?? 'admin';

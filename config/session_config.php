@@ -38,6 +38,7 @@ function startRoleSession($role) {
 
     // Set role in session for validation
     $_SESSION['role'] = $role;
+    if (!headers_sent()) { @setcookie('HOSTELMS_LAST_ROLE', $role, ['path' => '/', 'httponly' => true, 'samesite' => 'Lax']); }
     $_SESSION['last_activity'] = time();
 
     return true;

@@ -53,8 +53,10 @@ if (!isset($__att_children)) {
                 <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span><span>Create / Edit Groups</span></a>
         </div>
 
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
         <a href="/hostel_system/admin/appoint_leaders.php" class="nav-item nav-child <?= __sv_active('appoint_leaders',$current_page) ?>">
             <span class="nav-icon"><i class="fa-solid fa-crown"></i></span><span>Appoint Leaders</span></a>
+        <?php endif; ?>
 
         <a href="/hostel_system/attendance/index.php?page=reports" class="nav-item nav-child <?= __sv_active('reports',$current_page) ?>">
             <span class="nav-icon"><i class="fa-solid fa-file-lines"></i></span><span>Reports</span></a>
